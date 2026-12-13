@@ -1,0 +1,8 @@
+Salamander Grand Piano Samples
+Recorded by Alexander Holm
+License: Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+https://creativecommons.org/licenses/by/3.0/
+
+Audio samples sourced from Tone.js Salamander Grand Piano distribution
+(https://tonejs.github.io/audio/salamander/), encoded as MP3 across the
+full 88-key range (A0 to C8) in minor-third intervals.

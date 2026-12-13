@@ -1,0 +1,64 @@
+:root {
+  /* Core Palette — Ivory, Piano Black, Warm Gray, Burnished Gold */
+  --bg-page: #FAF8F5;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F3EFE8;
+  --bg-elevated: #FFFDF9;
+  --bg-piano-black: #141518;
+  --bg-digital-panel: #121419;
+  --bg-digital-surface: #1B1E26;
+
+  --ink-primary: #141518;
+  --ink-secondary: #494C54;
+  --ink-muted: #787B84;
+  --ink-on-dark: #F5F2EB;
+  --ink-on-dark-muted: #A4A8B3;
+
+  --gold: #B68842;
+  --gold-light: #DFC28C;
+  --gold-soft: #F7F0E2;
+  --gold-border: rgba(182, 136, 66, 0.34);
+
+  --felt-crimson: #8C2D2D;
+  --hand-right: #B68842;
+  --hand-right-soft: #F7EFE0;
+  --hand-left: #2F6396;
+  --hand-left-soft: #EBF2F8;
+
+  --success: #2C7A58;
+  --success-soft: #E9F5EF;
+  --warning: #C07A20;
+  --warning-soft: #FDF3E6;
+  --danger: #B8423A;
+  --danger-soft: #FBECEB;
+
+  --border-hairline: rgba(20, 21, 24, 0.08);
+  --border-subtle: rgba(20, 21, 24, 0.13);
+  --border-dark: rgba(255, 255, 255, 0.11);
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-serif: "Songti SC", "Noto Serif SC", "STSong", Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Spacing & Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* Shadows — restrained, editorial */
+  --shadow-xs: 0 1px 2px rgba(20, 21, 24, 0.04);
+  --shadow-sm: 0 4px 14px rgba(20, 21, 24, 0.06);
+  --shadow-md: 0 10px 30px rgba(20, 21, 24, 0.09);
+
+  /* Safe Areas (iPhone Notch, Dynamic Island, Home Indicator) */
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+
+  --topbar-height: 54px;
+  --bottomnav-height: 60px;
+  --content-max: 920px;
+}

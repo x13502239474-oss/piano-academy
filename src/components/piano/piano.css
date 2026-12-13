@@ -1,0 +1,394 @@
+/* ============================================================
+   Piano Academy — Dual-Mode 88-Key Virtual Piano Styles
+   Mode A: Realistic Acoustic Grand Piano (Ivory + Obsidian + Felt)
+   Mode B: Modern Digital Piano (Dark Studio + Note/Octave Glow)
+   ============================================================ */
+
+.piano-wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.piano-wrapper.realistic {
+  background: #1A1816;
+  border-top: 1px solid #2C2824;
+}
+
+.piano-wrapper.digital {
+  background: #101218;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* 88-Key Minimap Navigator */
+.piano-minimap-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #15161A;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.piano-minimap-track {
+  position: relative;
+  flex: 1;
+  height: 30px;
+  background: #24262E;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.piano-minimap-keys {
+  position: absolute;
+  inset: 2px;
+  display: flex;
+  pointer-events: none;
+}
+
+.piano-minimap-wk {
+  flex: 1;
+  height: 100%;
+  background: #DFDDD7;
+  border-right: 0.5px solid rgba(20, 21, 24, 0.25);
+}
+
+.piano-minimap-wk.middle-c {
+  background: #E8C988;
+}
+
+.piano-minimap-wk.target {
+  background: #D6A148;
+}
+
+.piano-minimap-bk {
+  position: absolute;
+  top: 2px;
+  height: 58%;
+  background: #141518;
+  pointer-events: none;
+  border-radius: 0 0 1px 1px;
+}
+
+.piano-minimap-viewport {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: rgba(198, 152, 74, 0.28);
+  border: 2px solid #DFC28C;
+  border-radius: 5px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  transition: left 0.06s linear;
+}
+
+.piano-octave-btn {
+  width: 34px;
+  height: 30px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.09);
+  color: #F5F2EB;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.84rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.piano-octave-btn:active {
+  background: var(--gold);
+  color: #141518;
+}
+
+/* Fallboard & Crimson Felt Strip (Realistic Mode) */
+.piano-fallboard {
+  height: 10px;
+  background: linear-gradient(180deg, #1E1B18 0%, #110F0E 65%, #7C2222 65%, #9B2E2E 100%);
+  box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.piano-digital-strip {
+  height: 6px;
+  background: linear-gradient(90deg, #181B24 0%, #272D3C 50%, #181B24 100%);
+  border-bottom: 1px solid rgba(223, 194, 140, 0.25);
+}
+
+/* Scrollable Keyboard Viewport */
+.piano-scroll-container {
+  position: relative;
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.piano-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+.piano-keys-stage {
+  position: relative;
+  touch-action: none; /* Prevents page scroll conflict during multi-touch chords */
+  background: #0F1013;
+}
+
+/* White Keys */
+.piano-white-key {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 10px;
+  transition: transform 0.045s ease-out, box-shadow 0.045s ease-out, background 0.08s ease;
+  transform-origin: top center;
+  cursor: pointer;
+}
+
+/* Realistic White Key */
+.piano-wrapper.realistic .piano-white-key {
+  background: linear-gradient(180deg, #F4F1EA 0%, #FFFFFF 12%, #FAF8F2 86%, #E8E3D8 100%);
+  border-right: 1px solid #C8C2B6;
+  border-bottom: 4px solid #D3CCC0;
+  border-radius: 0 0 6px 6px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.09);
+  color: #55524B;
+}
+
+.piano-wrapper.realistic .piano-white-key.pressed {
+  background: linear-gradient(180deg, #E8E2D4 0%, #F1ECE0 65%, #DFD7C6 100%);
+  border-bottom-width: 1px;
+  transform: translateY(2px);
+  box-shadow: inset 0 4px 10px rgba(20, 21, 24, 0.22);
+}
+
+/* Digital White Key */
+.piano-wrapper.digital .piano-white-key {
+  background: linear-gradient(180deg, #E5E7EC 0%, #F4F5F8 18%, #EAECF1 100%);
+  border-right: 1px solid #1A1D26;
+  border-bottom: 3px solid #B7BCC9;
+  border-radius: 0 0 5px 5px;
+  color: #2A2E3A;
+}
+
+.piano-wrapper.digital .piano-white-key.pressed {
+  background: linear-gradient(180deg, #E8C988 0%, #D4A453 100%);
+  border-bottom-color: #9A712C;
+  color: #141518;
+  transform: translateY(2px);
+  box-shadow: 0 0 18px rgba(212, 164, 83, 0.45);
+}
+
+/* Target / Hand Highlights on White Keys */
+.piano-white-key.target-right {
+  background: linear-gradient(180deg, #FDF6E7 0%, #F5E0B5 70%, #E7C37A 100%) !important;
+  color: #5E3F10 !important;
+}
+
+.piano-white-key.target-left {
+  background: linear-gradient(180deg, #ECF4FB 0%, #C8DFF5 70%, #9EC4E9 100%) !important;
+  color: #1A426B !important;
+}
+
+.piano-white-key.wrong-flash {
+  background: linear-gradient(180deg, #FCEAE8 0%, #E8948D 100%) !important;
+  color: #6B1A15 !important;
+}
+
+.piano-white-key.pressed.target-right {
+  background: linear-gradient(180deg, #E3B562 0%, #C6923B 100%) !important;
+  color: #FFFFFF !important;
+}
+
+.piano-white-key.pressed.target-left {
+  background: linear-gradient(180deg, #4E86BC 0%, #2F6396 100%) !important;
+  color: #FFFFFF !important;
+}
+
+/* Black Keys */
+.piano-black-key {
+  position: absolute;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 8px;
+  transition: transform 0.045s ease-out, box-shadow 0.045s ease-out, background 0.08s ease;
+  transform-origin: top center;
+  cursor: pointer;
+}
+
+/* Realistic Black Key */
+.piano-wrapper.realistic .piano-black-key {
+  background: linear-gradient(180deg, #2D2E33 0%, #18191D 18%, #0E0F12 85%, #24262C 100%);
+  border-left: 2px solid #2A2C32;
+  border-right: 2px solid #09090B;
+  border-bottom: 6px solid #070709;
+  border-radius: 0 0 5px 5px;
+  box-shadow: 0 4px 7px rgba(0, 0, 0, 0.48), inset 0 1px 1px rgba(255, 255, 255, 0.16);
+  color: #B4B7C0;
+}
+
+.piano-wrapper.realistic .piano-black-key.pressed {
+  background: linear-gradient(180deg, #222328 0%, #121317 90%, #1A1B20 100%);
+  border-bottom-width: 2px;
+  transform: translateY(2px);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Digital Black Key */
+.piano-wrapper.digital .piano-black-key {
+  background: linear-gradient(180deg, #222633 0%, #141720 82%, #1D212D 100%);
+  border: 1px solid #2D3344;
+  border-bottom: 4px solid #0B0D12;
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45);
+  color: #8D94A8;
+}
+
+.piano-wrapper.digital .piano-black-key.pressed {
+  background: linear-gradient(180deg, #CFA04E 0%, #9E7328 100%);
+  border-color: #E7C88B;
+  border-bottom-width: 2px;
+  color: #141518;
+  transform: translateY(2px);
+  box-shadow: 0 0 14px rgba(212, 164, 83, 0.55);
+}
+
+/* Target / Hand Highlights on Black Keys */
+.piano-black-key.target-right {
+  background: linear-gradient(180deg, #C79642 0%, #976C23 100%) !important;
+  border-color: #E7C88B !important;
+  color: #FFFDF8 !important;
+}
+
+.piano-black-key.target-left {
+  background: linear-gradient(180deg, #3D77AF 0%, #244F7B 100%) !important;
+  border-color: #9EC4E9 !important;
+  color: #FFFFFF !important;
+}
+
+.piano-black-key.wrong-flash {
+  background: linear-gradient(180deg, #C94D44 0%, #8E2821 100%) !important;
+  color: #FFFFFF !important;
+}
+
+/* Labels & Badges on Keys */
+.piano-key-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.1;
+  pointer-events: none;
+  text-align: center;
+}
+
+.piano-key-solfege {
+  font-size: 0.62rem;
+  opacity: 0.76;
+  margin-top: 2px;
+  pointer-events: none;
+}
+
+.piano-black-key .piano-key-label {
+  font-size: 0.6rem;
+}
+
+.piano-middle-c-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--gold);
+  margin-bottom: 5px;
+  box-shadow: 0 0 0 2px rgba(182, 136, 66, 0.25);
+  pointer-events: none;
+}
+
+.piano-finger-pill {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  pointer-events: none;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+.piano-finger-pill.right {
+  background: #141518;
+  color: #F2D399;
+}
+
+.piano-finger-pill.left {
+  background: #1B4670;
+  color: #FFFFFF;
+}
+
+.piano-black-key .piano-finger-pill {
+  width: 18px;
+  height: 18px;
+  font-size: 0.66rem;
+  margin-bottom: 4px;
+}
+
+/* Dedicated Mobile Scroll Rail underneath or above keys */
+.piano-pan-rail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  background: #15161A;
+  color: #B4B8C4;
+  font-size: 0.74rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.piano-pan-slider {
+  flex: 1;
+  accent-color: #C79A52;
+  height: 24px;
+}
+
+/* Mini Keyboard for Lessons & Theory */
+.mini-kbd-wrap {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: #17181C;
+  box-shadow: var(--shadow-xs);
+}
+
+.mini-kbd-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #1D1F25;
+  color: #ECE9E1;
+  font-size: 0.78rem;
+}
+
+.mini-kbd-stage {
+  position: relative;
+  height: 128px;
+  width: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
